@@ -1,0 +1,15 @@
+# Local reading excerpts and generated editions
+/previews/
+/WORK/
+/OUT/
+/.weread-cache/
+.env
+.env.*
+input.json
+index.json
+candidates.json
+ranking.json
+curated.json
+draft.json
+plan.json
+__pycache__/

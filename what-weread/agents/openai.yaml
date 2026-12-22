@@ -1,0 +1,4 @@
+interface:
+  display_name: "What WeRead · 同人作者读书特刊"
+  short_description: "把微信读书的一年编成复古海报，回看书架、跨书母题、划线评与写作素材"
+  default_prompt: "用 $what-weread 和我的微信读书记录制作今年的同人作者读书特刊，保留原文及批注，导出小红书竖版图片。"
