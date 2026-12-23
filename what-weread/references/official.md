@@ -5,8 +5,8 @@
 What WeRead 包含 Python 3.10+ 标准库脚本，可直接访问腾讯官方接口。无需安装其他 Skill。用户提供笔记或导出时优先使用已有数据，无需联网验证。只在用户授权的环境中读取。
 
 1. 先运行 `python -X utf8 scripts/weread.py check`。只请求一项笔记本概览来验证连接，不展示书名、密钥或响应内容，不保存数据。
-2. 如果提示缺少授权，告知用户「自动同步需要微信读书 API Key。请到[微信读书官方页面](https://weread.qq.com/r/weread-skills)获取，在你信任的运行环境里设为 WEREAD_API_KEY。请勿发进聊天框。完成后回复『已连接』。也可以直接提供导出文件。」
-3. 用户可用宿主的密钥管理功能配置同名环境变量并重新启动 AI 工具。也可以由用户亲自在本地终端执行下面的隐藏输入命令，再从该终端启动 AI 工具。这种方式仅对当前终端及其后续子进程生效。不要由代理代收密钥，不在聊天、启动命令参数、项目文件或输出中放入真实密钥。若授权失败，检查密钥配置或改用个人导出。
+2. 如果提示缺少授权，告知用户「请到[微信读书官方页面](https://weread.qq.com/r/weread-skills)获取 API Key，在运行环境中配置 `WEREAD_API_KEY`。完成后回复『已连接』。」
+3. 用户可用宿主的密钥管理功能配置同名环境变量并重新启动 AI 工具。也可以由用户亲自在本地终端执行下面的隐藏输入命令，再从该终端启动 AI 工具。这种方式仅对当前终端及其后续子进程生效。若授权失败，检查密钥配置或改用个人导出。
 
 Windows PowerShell
 
@@ -33,6 +33,10 @@ python -X utf8 scripts/weread.py fetch 2026 "WORK" --until 2026-12-31
 - 默认从已知腾讯图片域名通过独立的无凭证请求保存书封到 WORK/covers。可加 `--no-covers`。失败时使用文字书脊。工作目录含私人数据，请放在分享目录外。不要将整个工作目录发给模型或用户，分批处理所需记录。所用 AI 服务仍会接收送入模型分析的文字。
 - 成功后已有 WORK/input.json 和选稿索引，无需再扫描。按[选稿指南](editing.md)分别整理母题与写作素材并运行 rank。不能因为首次扫描没有原子卡就跳过归类。不要把私人索引、日志、密钥或未选笔记放进海报包。
 - 接口依据腾讯 [网关说明](https://github.com/Tencent/WeChatReading/blob/main/skills/SKILL.md)、[年度统计](https://github.com/Tencent/WeChatReading/blob/main/skills/readdata.md)、[单书明细](https://github.com/Tencent/WeChatReading/blob/main/skills/book.md)和[个人笔记](https://github.com/Tencent/WeChatReading/blob/main/skills/notes.md)。脚本适配版本 1.0.7。出现升级提示时先完成本次任务，维护者核对字段后再更新。
+
+## 生成后重置 Key
+
+如果只为本次特刊授权，建议交付后及时重置。微信读书 App 入口为「设置 → 微信读书 Skill → 重置 Key」，网页版入口为「头像 → 微信读书 Skill → 重置 Key」。旧 Key 随即失效，之后需要联网取数的工具要重新配置。重置不会删除已导出的文件。详见[微信读书 API 使用许可及服务协议第 3.3 条](https://weread.qq.com/policy?type=api_agreement)。
 
 ## 使用已有导出
 

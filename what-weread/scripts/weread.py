@@ -17,7 +17,7 @@ READ_ONLY = {"/readdata/detail", "/user/notebooks", "/book/info", "/book/readinf
              "/book/bookmarklist", "/review/list/mine"}
 COVER_HOSTS = {"cdn.weread.qq.com", "wfqqreader-1252317822.image.myqcloud.com"}
 SETUP = ("请到 https://weread.qq.com/r/weread-skills 获取微信读书 API Key，"
-         "在运行环境中设置 WEREAD_API_KEY。不要将密钥发送到对话里。")
+         "在运行环境中设置 WEREAD_API_KEY。")
 
 
 class FetchError(Exception):
